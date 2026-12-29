@@ -86,7 +86,7 @@ display corpus sentences, together with download progress bars and file listings
 | `step3_train_transformer.py` | mT5, BanglaT5, and mBART-50 in the base setting (S3 to S5) |
 | `step4_perplexity_selection.py` | Perplexity selection on the text as saved (S6 to S8) |
 | `step5_wilcoxon.py` | Wilcoxon signed-rank test on sentence BLEU, S8 against S5 |
-| `qwen_zero_shot.py`, `qwen_three_shot.py` | Exploratory prompting with Qwen2.5-3B-Instruct; scores are in `A_base_scores.csv` |
+| `qwen_zero_shot.py`, `qwen_three_shot.py` | Exploratory prompting with Qwen2.5-3B-Instruct; scores are in `E1_unicode_rescoring.csv` |
 
 ### Result tables
 
