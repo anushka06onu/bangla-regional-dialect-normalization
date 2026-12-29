@@ -98,6 +98,36 @@ bars, storage messages, and file listings, are omitted.
 | `step5_wilcoxon.py` | Wilcoxon signed-rank test on sentence BLEU, S8 against S5 |
 | `qwen_zero_shot.py`, `qwen_three_shot.py` | Exploratory prompting with Qwen2.5-3B-Instruct; scores are in `E1_unicode_rescoring.csv` |
 
+### Location of the reported results
+
+| Reported result | Computation | Values |
+|---|---|---|
+| Direct systems, base setting | `step1` to `step3`, notebook 1 | `E1` (NFC), `A` (text as saved) |
+| Direct systems, tuned setting | Notebooks 6 and 9 | `6C`, `9B` |
+| Second training runs (seed 1234) | Notebooks 4, 8, 9 | `4A`, `8A`, `8C`, `8D`, `8E`, `9E` |
+| Perplexity selection with 95% bootstrap intervals and random controls | `step4`, notebooks 2, 6, 8, 9 | `2A` to `2C`, `6D`, `8B`, `9D`, `9F` |
+| Unseen rows | Notebooks 1 and 10 | `C`, `10B`, `10C` |
+| Ten regions, tuned setting, with all 20 intervals of the BanglaT5+mBART gain | Notebook 10, section 9 | `10D` |
+| Ten regions, base setting, text as saved | Notebook 1 | `F` |
+| Source-conditioned score | Notebook 5 | `5A` to `5C` |
+| Human rating | Notebooks 3 and 7 | `3A`, `3B` |
+| Cross-attention | Notebook 4 | `4B` |
+
+**Confidence intervals.** All intervals are paired percentile bootstrap intervals of corpus BLEU with 1,000 replicates and
+seed 42 (function `bootstrap` in the setup cell of notebooks 1 to 10). For a region, only the rows of that region are drawn.
+
+**Source-conditioned score.** The candidates are the dictionary output and the output of the second base run of mBART-50
+(seed 1234), both in NFC. Each candidate receives (1 - w) times its mean token log-probability under Bengali GPT-2 plus w
+times its mean token log-likelihood under mBART-50 given the dialect input, without the language token and with at most 64
+tokens. The higher score is selected, and a tie goes to the dictionary. The weight w was chosen from 0 to 1 in steps of
+0.05 by validation BLEU, which gave w = 0.30.
+
+**Human rating.** Two raters scored 181 distinct outputs for 100 test inputs from 1 to 5. The two scores of an output are
+averaged. Outputs that are identical after NFC conversion count as one, and their scores are averaged as well. The system
+score is the mean over the 100 inputs, and "meaning kept" is the share of inputs with a mean score of 4 or more. Agreement
+is the quadratic weighted kappa, and systems are compared with the two-sided Wilcoxon signed-rank test. Individual ratings
+are not included.
+
 ### Result tables
 
 Unless a table says otherwise, scores were computed after NFC conversion. Tables `A` to `C` and `F`, `step5_wilcoxon`,
