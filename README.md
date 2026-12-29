@@ -32,12 +32,16 @@ BLEU on the 5,003 test pairs after Unicode normalization (NFC). Run 1 and run 2 
 
 | System | Base, run 1 | Base, run 2 | Tuned, run 1 | Tuned, run 2 |
 |---|---:|---:|---:|---:|
-| Unchanged input | 19.88 | | | |
-| Dictionary | 45.11 | | | |
-| BiLSTM | 18.20 | 17.00 | | |
-| mT5 | 25.27 | | 58.29 | 58.21 |
-| BanglaT5 | 31.30 | | **60.75** | **61.11** |
+| Unchanged input | 19.88 | – | – | – |
+| Dictionary | 45.11 | – | – | – |
+| BiLSTM | 18.20 | 17.00 | – | – |
+| mT5 | 25.27 | – | 58.29 | 58.21 |
+| BanglaT5 | 31.30 | – | **60.75** | **61.11** |
 | mBART-50 | 52.08 | 52.42 | 59.20 | 59.14 |
+
+A dash marks a combination that does not apply or was not run. The unchanged input and the dictionary involve no
+training, so they have a single score. The BiLSTM was trained with one learning rate only. For mT5 and BanglaT5, the
+second run was carried out with the tuned learning rate.
 
 | Selection with tuned models | Run | BLEU | Difference from the stronger system (95% interval) |
 |---|---:|---:|---:|
