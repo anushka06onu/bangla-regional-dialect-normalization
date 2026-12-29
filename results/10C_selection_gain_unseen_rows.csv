@@ -1,0 +1,7 @@
+Selection,Seed,Compared with,"Difference, all rows","Low, all","High, all","Difference, unseen rows","Low, unseen","High, unseen"
+BanglaT5+mBART,42,BanglaT5,0.5840,0.0958,1.0830,0.6885,0.2042,1.1851
+Rule+BanglaT5,42,BanglaT5,-0.7360,-1.0412,-0.4273,-0.6853,-0.9903,-0.3688
+Rule+mBART,42,mBART-50,-0.5304,-0.8958,-0.1853,-0.6255,-0.9987,-0.2722
+BanglaT5+mBART,1234,BanglaT5,0.4989,0.0388,0.9620,0.6570,0.1761,1.1205
+Rule+BanglaT5,1234,BanglaT5,-0.7677,-1.0521,-0.4849,-0.7873,-1.0951,-0.5068
+Rule+mBART,1234,mBART-50,-0.7034,-1.0689,-0.3516,-0.7970,-1.1942,-0.4304

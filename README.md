@@ -1,4 +1,4 @@
-# Limited Gains from Perplexity-Based Selection over Fine-Tuned Models for Bangla Regional Dialect Normalization
+# Bangla Regional Dialect Normalization: Limited Gains from Perplexity-Based Selection over Fine-Tuned Models
 
 This repository contains the code, notebooks, and results of the paper of the same title, 7th International Conference on
 Electrical Engineering and Information & Communication Technology (ICEEICT 2027).
@@ -43,14 +43,19 @@ A dash marks a combination that does not apply or was not run. The unchanged inp
 training, so they have a single score. The BiLSTM was trained with one learning rate only. For mT5 and BanglaT5, the
 second run was carried out with the tuned learning rate.
 
-| Selection with tuned models | Run | BLEU | Difference from the stronger system (95% interval) |
-|---|---:|---:|---:|
-| BanglaT5+mBART | 1 | **61.33** | +0.58 (0.10 to 1.08) |
-| BanglaT5+mBART | 2 | **61.61** | +0.50 (0.04 to 0.96) |
-| Rule+BanglaT5 | 1 | 60.01 | -0.74 (-1.04 to -0.43) |
-| Rule+BanglaT5 | 2 | 60.34 | -0.77 (-1.05 to -0.48) |
-| Rule+mBART | 1 | 58.67 | -0.53 (-0.90 to -0.19) |
-| Rule+mBART | 2 | 58.43 | -0.70 (-1.07 to -0.35) |
+| Selection with tuned models | Run | BLEU | Difference, all rows (95% interval) | Difference, unseen rows (95% interval) |
+|---|---:|---:|---:|---:|
+| BanglaT5+mBART | 1 | **61.33** | +0.58 (0.10 to 1.08) | +0.69 (0.20 to 1.19) |
+| BanglaT5+mBART | 2 | **61.61** | +0.50 (0.04 to 0.96) | +0.66 (0.18 to 1.12) |
+| Rule+BanglaT5 | 1 | 60.01 | -0.74 (-1.04 to -0.43) | -0.69 (-0.99 to -0.37) |
+| Rule+BanglaT5 | 2 | 60.34 | -0.77 (-1.05 to -0.48) | -0.79 (-1.10 to -0.51) |
+| Rule+mBART | 1 | 58.67 | -0.53 (-0.90 to -0.19) | -0.63 (-1.00 to -0.27) |
+| Rule+mBART | 2 | 58.43 | -0.70 (-1.07 to -0.35) | -0.80 (-1.19 to -0.43) |
+
+Each difference is taken from the stronger system of the pair. Unseen rows are the 4,635 test rows whose dialect input
+does not occur in the training split. Within single regions the gain of BanglaT5+mBART is uncertain: across the ten
+regions and two runs, the 95% interval excludes zero only for Chittagong (+1.86) and Sylhet (-2.05), both in run 2
+(`10D_tuned_scores_per_region.csv`).
 
 ## Repository structure
 
@@ -74,6 +79,7 @@ results/     score tables reported in the paper
 | `7_human_rating_results` | Human rating scores and rater agreement | `3A`, `3B` |
 | `8_second_runs` | Second runs of BanglaT5, mT5, and the BiLSTM | `8A` to `8E` |
 | `9_mbart50_learning_rates` | Learning rates for mBART-50, its second run, selection with both models tuned | `9A` to `9G` |
+| `10_tuned_models_unseen_and_regions` | Tuned models and selections on unseen rows and in each region | `10B` to `10D` |
 
 The notebooks contain their saved outputs. Outputs that would display corpus sentences, together with download progress
 bars, storage messages, and file listings, are omitted.
@@ -120,9 +126,9 @@ the experiments can be repeated only with access to the corpus.
    python step5_wilcoxon.py
    ```
 
-4. Run the notebooks in Google Colab in the order 1 to 6, 8, 9; notebook 7 needs the completed rating sheets. Set
+4. Run the notebooks in Google Colab in the order 1 to 6, 8, 9, 10; notebook 7 needs the completed rating sheets. Set
    `FOLDER_ID` in the setup cell to the Drive folder that holds `data_split/` and the prediction files. Results are saved
-   in its subfolder `results`. Notebook 1 also needs `results/test_regions.csv`, with the region of each test row.
+   in its subfolder `results`. Notebooks 1 and 10 also need `results/test_regions.csv`, with the region of each test row.
 
 The notebooks that train models (4, 6, 8, 9) and notebook 5 were run on an NVIDIA T4 GPU. The rating scale is described
 in Section IV-C of the paper.
@@ -136,7 +142,7 @@ Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in the
 
 ```bibtex
 @inproceedings{anushka2027bangla,
-  title     = {Limited Gains from Perplexity-Based Selection over Fine-Tuned Models for Bangla Regional Dialect Normalization},
+  title     = {Bangla Regional Dialect Normalization: Limited Gains from Perplexity-Based Selection over Fine-Tuned Models},
   author    = {Anushka, Fateha Hossain and Sharif, Sabbir and Rahman, S M Mahbub and Sheikh, Md. Sayed and Ahamed, Md Sazzadur},
   booktitle = {7th International Conference on Electrical Engineering and Information \& Communication Technology (ICEEICT)},
   year      = {2027}
