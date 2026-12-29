@@ -1,0 +1,5 @@
+System,Letters,BLEU,chrF,WER,CER,EM
+Unchanged input,text as saved,17.1834,47.5458,0.6295,0.3098,4.9170
+Unchanged input,NFC,19.8757,50.8255,0.6049,0.2953,6.2762
+Dictionary,text as saved,41.7379,69.8389,0.3739,0.1810,17.2696
+Dictionary,NFC,45.1120,72.2343,0.3533,0.1704,19.2684

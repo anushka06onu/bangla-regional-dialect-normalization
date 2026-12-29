@@ -80,6 +80,7 @@ results/     score tables reported in the paper
 | `8_second_runs` | Second runs of BanglaT5, mT5, and the BiLSTM | `8A` to `8E` |
 | `9_mbart50_learning_rates` | Learning rates for mBART-50, its second run, selection with both models tuned | `9A` to `9G` |
 | `10_tuned_models_unseen_and_regions` | Tuned models and selections on unseen rows and in each region | `10B` to `10D` |
+| `11_unchanged_input_and_dictionary_scores` | All five measures for the unchanged input and the dictionary, unchanged pairs in each split | `11A`, `11B` |
 
 The notebooks contain their saved outputs. Outputs that would display corpus sentences, together with download progress
 bars, storage messages, and file listings, are omitted.
@@ -102,6 +103,7 @@ bars, storage messages, and file listings, are omitted.
 
 | Reported result | Computation | Values |
 |---|---|---|
+| Unchanged input and dictionary | `step1`, notebook 11 | `11A`, `11B` |
 | Direct systems, base setting | `step1` to `step3`, notebook 1 | `E1` (NFC), `A` (text as saved) |
 | Direct systems, tuned setting | Notebooks 6 and 9 | `6C`, `9B` |
 | Second training runs (seed 1234) | Notebooks 4, 8, 9 | `4A`, `8A`, `8C`, `8D`, `8E`, `9E` |
@@ -114,7 +116,7 @@ bars, storage messages, and file listings, are omitted.
 | Cross-attention | Notebook 4 | `4B` |
 
 **Confidence intervals.** All intervals are paired percentile bootstrap intervals of corpus BLEU with 1,000 replicates and
-seed 42 (function `bootstrap` in the setup cell of notebooks 1 to 10). For a region, only the rows of that region are drawn.
+seed 42 (function `bootstrap` in the setup cell of notebooks 1 to 11). For a region, only the rows of that region are drawn.
 
 **Source-conditioned score.** The candidates are the dictionary output and the output of the second base run of mBART-50
 (seed 1234), both in NFC. Each candidate receives (1 - w) times its mean token log-probability under Bengali GPT-2 plus w
@@ -156,7 +158,7 @@ the experiments can be repeated only with access to the corpus.
    python step5_wilcoxon.py
    ```
 
-4. Run the notebooks in Google Colab in the order 1 to 6, 8, 9, 10; notebook 7 needs the completed rating sheets. Set
+4. Run the notebooks in Google Colab in the order 1 to 6, 8 to 11; notebook 7 needs the completed rating sheets. Set
    `FOLDER_ID` in the setup cell to the Drive folder that holds `data_split/` and the prediction files. Results are saved
    in its subfolder `results`. Notebooks 1 and 10 also need `results/test_regions.csv`, with the region of each test row.
 
@@ -165,7 +167,7 @@ in Section IV-C of the paper.
 
 ## Software
 
-`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3 and 7 were run with
+`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3, 7, and 11 were run with
 Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs.
 
 ## Citation

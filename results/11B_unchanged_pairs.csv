@@ -1,0 +1,4 @@
+Split,Pairs,"Unchanged, text as saved","Unchanged, NFC"
+train,40016,2232,2850
+val,5002,257,329
+test,5003,246,314
