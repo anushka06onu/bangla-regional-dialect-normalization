@@ -71,7 +71,7 @@ results/     score tables reported in the paper
 | `8_second_runs` | Second runs of BanglaT5, mT5, and the BiLSTM | `8A` to `8E` |
 | `9_mbart50_learning_rates` | Learning rates for mBART-50, its second run, selection with both models tuned | `9A` to `9G` |
 
-Saved outputs are shown in notebooks 0 to 3. The scores of notebooks 4 to 9 are given in `results/`. Outputs that would
+Saved outputs are shown in every notebook except 6, whose scores are given in `results/`. Outputs that would
 display corpus sentences, together with download progress bars and file listings, are omitted.
 
 ### Scripts
@@ -125,8 +125,8 @@ in Section IV-C of the paper.
 
 ## Software
 
-`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3 were run with Transformers
-5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs.
+`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3 and 7 were run with
+Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs.
 
 ## Citation
 
