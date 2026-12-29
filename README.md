@@ -1,4 +1,4 @@
-# Bangla Regional Dialect Normalization: Model Comparison and the Limited Gains of Perplexity-Based Selection
+# Limited Gains from Perplexity-Based Selection over Fine-Tuned Models for Bangla Regional Dialect Normalization
 
 This repository contains the code, notebooks, and results of the paper of the same title, 7th International Conference on
 Electrical Engineering and Information & Communication Technology (ICEEICT 2027).
@@ -136,7 +136,7 @@ Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in the
 
 ```bibtex
 @inproceedings{anushka2027bangla,
-  title     = {Bangla Regional Dialect Normalization: Model Comparison and the Limited Gains of Perplexity-Based Selection},
+  title     = {Limited Gains from Perplexity-Based Selection over Fine-Tuned Models for Bangla Regional Dialect Normalization},
   author    = {Anushka, Fateha Hossain and Sharif, Sabbir and Rahman, S M Mahbub and Sheikh, Md. Sayed and Ahamed, Md Sazzadur},
   booktitle = {7th International Conference on Electrical Engineering and Information \& Communication Technology (ICEEICT)},
   year      = {2027}
