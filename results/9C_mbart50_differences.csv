@@ -1,0 +1,3 @@
+Comparison,Difference,Low,High,"Difference, unseen rows","Low, unseen","High, unseen"
+mBART-50: tuned minus base,7.1252,6.3098,7.9168,7.5416,6.7618,8.3356
+tuned mBART-50 minus tuned BanglaT5,-1.5441,-2.3107,-0.8046,-1.3984,-2.2509,-0.6390

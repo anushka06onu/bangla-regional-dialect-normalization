@@ -1,0 +1,18 @@
+# Library versions of the training and evaluation notebooks (Python 3.13). Lines without a version were not recorded.
+torch==2.14.1
+transformers==5.12.1
+datasets==5.0.1
+tokenizers==0.22.2
+accelerate==1.16.0
+sentencepiece==0.2.1
+protobuf
+sacrebleu==2.6.0
+jiwer==4.0.0
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+openpyxl
+tqdm
+bitsandbytes
+normalizer @ git+https://github.com/csebuetnlp/normalizer@d405944

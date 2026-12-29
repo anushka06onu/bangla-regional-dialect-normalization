@@ -1,0 +1,18 @@
+# The corpus is restricted. Data splits, model outputs, rating sheets and checkpoints are never committed.
+*.csv
+!results/*.csv
+*.tsv
+*.xlsx
+*.xls
+*.zip
+*.json
+*.jsonl
+*.tex
+*.pt
+*.safetensors
+data_split/
+checkpoints/
+training/
+__pycache__/
+.ipynb_checkpoints/
+.env

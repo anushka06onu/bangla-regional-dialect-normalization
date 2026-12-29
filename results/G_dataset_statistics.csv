@@ -1,0 +1,4 @@
+Split,Pairs,Words per input,Words per reference,Distinct input words,Input equals reference
+train,40016,5.8859,5.8936,43947,2232
+val,5002,5.9464,5.9498,11179,257
+test,5003,5.9240,5.9434,11063,246

@@ -1,0 +1,7 @@
+Pair,Dictionary output has,Rows,Dictionary picked (%)
+Rule+mBART,one-character form,640,3.4375
+Rule+mBART,two-character form,1355,36.2362
+Rule+mBART,no such letters,1895,33.0343
+Rule+BanglaT5,one-character form,721,4.2996
+Rule+BanglaT5,two-character form,1634,32.8029
+Rule+BanglaT5,no such letters,2556,28.8732

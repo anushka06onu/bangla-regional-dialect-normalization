@@ -1,0 +1,4 @@
+Measure,Value
+Weighted kappa between the two raters,0.92
+"Rule+mBART (selection on NFC text) minus mBART-50, mean score",0.09
+Wilcoxon signed-rank p,0.192

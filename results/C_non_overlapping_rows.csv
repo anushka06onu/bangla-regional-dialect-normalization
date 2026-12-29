@@ -1,0 +1,8 @@
+System,"BLEU, all rows","BLEU, unseen rows","EM, unseen rows"
+Unchanged input,17.1834,17.6203,5.2427
+Dictionary,41.7379,41.1025,17.7994
+BanglaT5,29.3122,29.2468,2.7400
+mBART-50,49.1611,48.7791,26.8177
+BanglaT5+mBART,39.7384,39.2346,13.3333
+Rule+BanglaT5,34.7906,34.2944,9.1262
+Rule+mBART,50.1654,49.7377,27.4002

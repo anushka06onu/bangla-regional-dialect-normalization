@@ -1,0 +1,4 @@
+Comparison,gain,lo,hi
+Mix minus mBART-50,1.5835,1.2616,1.9186
+Mix minus GPT-2 only,0.2918,0.0094,0.5800
+"Mix minus mBART-50, unseen rows",1.4829,1.1536,1.8149

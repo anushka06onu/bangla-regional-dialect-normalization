@@ -1,0 +1,2 @@
+Comparison,W,Z,p,Nonzero differences,Rank-biserial correlation
+"Rule+mBART against mBART-50 (sentence BLEU, base setting, text as saved)",173428.5,-5.25,1.51e-07,930,0.199

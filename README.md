@@ -1,0 +1,140 @@
+# Bangla Regional Dialect Normalization: Comparing Direct Translation and Perplexity-Based Selection
+
+This repository contains the code, notebooks, and results of the paper of the same title, 7th International Conference on
+Electrical Engineering and Information & Communication Technology (ICEEICT 2027).
+
+**Authors:** Fateha Hossain Anushka, Sabbir Sharif, S M Mahbub Rahman, Md. Sayed Sheikh, Md Sazzadur Ahamed
+(Daffodil International University, Dhaka, Bangladesh)
+
+## Overview
+
+Bangla dialect normalization rewrites regional text in Standard Bangla while preserving its meaning. The study compares
+five direct systems on 5,003 test pairs from ten regions. It then examines whether choosing the output with the lower
+perplexity under a Bengali GPT-2 model improves on the stronger of two systems.
+
+| ID | System | Type |
+|---|---|---|
+| S0 | Unchanged input | Baseline |
+| S1 | Word dictionary (Rule) | Direct |
+| S2 | BiLSTM with attention | Direct |
+| S3 | mT5 (`google/mt5-base`) | Direct |
+| S4 | BanglaT5 (`csebuetnlp/banglat5`) | Direct |
+| S5 | mBART-50 (`facebook/mbart-large-50-many-to-many-mmt`) | Direct |
+| S6 | BanglaT5+mBART | Perplexity selection |
+| S7 | Rule+BanglaT5 | Perplexity selection |
+| S8 | Rule+mBART | Perplexity selection |
+
+S3 to S5 were trained in a *base* setting (learning rate 1e-5) and a *tuned* setting (learning rate chosen on validation data).
+
+## Main results
+
+BLEU on the 5,003 test pairs after Unicode normalization (NFC). Run 1 and run 2 are separate training runs.
+
+| System | Base, run 1 | Base, run 2 | Tuned, run 1 | Tuned, run 2 |
+|---|---:|---:|---:|---:|
+| Unchanged input | 19.88 | | | |
+| Dictionary | 45.11 | | | |
+| BiLSTM | 18.20 | 17.00 | | |
+| mT5 | 25.27 | | 58.29 | 58.21 |
+| BanglaT5 | 31.30 | | **60.75** | **61.11** |
+| mBART-50 | 52.08 | 52.42 | 59.20 | 59.14 |
+
+| Selection with tuned models | Run | BLEU | Difference from the stronger system (95% interval) |
+|---|---:|---:|---:|
+| BanglaT5+mBART | 1 | **61.33** | +0.58 (0.10 to 1.08) |
+| BanglaT5+mBART | 2 | **61.61** | +0.50 (0.04 to 0.96) |
+| Rule+BanglaT5 | 1 | 60.01 | -0.74 (-1.04 to -0.43) |
+| Rule+BanglaT5 | 2 | 60.34 | -0.77 (-1.05 to -0.48) |
+| Rule+mBART | 1 | 58.67 | -0.53 (-0.90 to -0.19) |
+| Rule+mBART | 2 | 58.43 | -0.70 (-1.07 to -0.35) |
+
+## Repository structure
+
+```
+notebooks/   experiments, in the order of their numbers
+scripts/     data split, base systems, perplexity selection, and the Wilcoxon test
+results/     score tables reported in the paper
+```
+
+### Notebooks
+
+| Notebook | Content | Result tables |
+|---|---|---|
+| `0_data_split_and_base_systems` | Cleaning, 80:10:10 split, dictionary, BiLSTM, BanglaT5 in the base setting | |
+| `1_scores_from_saved_outputs` | Base scores, unchanged input, rows without training overlap, Unicode forms, ten regions, split statistics | `A` to `G` |
+| `2_gpt2_selection` | Perplexity selection on NFC text, with random-choice controls | `2A` to `2C` |
+| `3_human_rating_sheets` | Blind rating sheets for 100 test inputs | |
+| `4_mbart50_second_run_and_attention` | Second base run of mBART-50 and cross-attention | `4A`, `4B` |
+| `5_source_conditioned_selector` | Selection with a source-conditioned score | `5A` to `5C` |
+| `6_banglat5_mt5_learning_rates` | Learning rates for BanglaT5 and mT5, selection with the tuned BanglaT5 | `6A` to `6D` |
+| `7_human_rating_results` | Human rating scores and rater agreement | `3A`, `3B` |
+| `8_second_runs` | Second runs of BanglaT5, mT5, and the BiLSTM | `8A` to `8E` |
+| `9_mbart50_learning_rates` | Learning rates for mBART-50, its second run, selection with both models tuned | `9A` to `9G` |
+
+Saved outputs are shown in notebooks 0 to 3. The scores of notebooks 4 to 9 are given in `results/`. Outputs that would
+display corpus sentences, together with download progress bars and file listings, are omitted.
+
+### Scripts
+
+| Script | Purpose |
+|---|---|
+| `config.py` | Folders and settings; the environment variable `DIALECT_ROOT` sets the main folder |
+| `common_eval.py` | Scoring functions |
+| `step0_data_split.py` | Cleaning and the 80:10:10 split (seed 42) |
+| `step1_dictionary.py` | Dictionary (S1) |
+| `step2_bilstm.py` | BiLSTM with attention (S2); no seed was fixed in the first run |
+| `step3_train_transformer.py` | mT5, BanglaT5, and mBART-50 in the base setting (S3 to S5) |
+| `step4_perplexity_selection.py` | Perplexity selection on the text as saved (S6 to S8) |
+| `step5_wilcoxon.py` | Wilcoxon signed-rank test on sentence BLEU, S8 against S5 |
+| `qwen_zero_shot.py`, `qwen_three_shot.py` | Exploratory prompting with Qwen2.5-3B-Instruct; scores are in `A_base_scores.csv` |
+
+### Result tables
+
+Unless a table says otherwise, scores were computed after NFC conversion. Tables `A` to `C` and `F`, `step5_wilcoxon`,
+and the rows marked "text as saved" were computed without it. "Unseen rows" are the 4,635 test rows whose dialect input
+does not occur in the training split. BLEU, chrF, and EM are on a scale of 0 to 100; WER and CER are ratios.
+
+## Data
+
+The Upobhasha corpus is documented at https://doi.org/10.5281/zenodo.22997452. Its files are currently restricted, with
+public access planned after publication of the associated studies. This repository therefore contains no corpus
+sentences, model outputs, dictionary entries, prompt examples, rating sheets, or region labels of individual rows, and
+the experiments can be repeated only with access to the corpus.
+
+## Usage
+
+1. Install the libraries: `pip install -r requirements.txt`.
+2. Place the corpus file in the main folder and set `DIALECT_ROOT` to that folder.
+3. Run the scripts from `scripts/` in the order of their step numbers:
+
+   ```
+   python step0_data_split.py
+   python step1_dictionary.py
+   python step2_bilstm.py
+   python step3_train_transformer.py --model_key banglat5     # also mt5 and mbart50
+   python step4_perplexity_selection.py --pair rule_mbart50   # also banglat5_mbart50 and rule_banglat5
+   python step5_wilcoxon.py
+   ```
+
+4. Run the notebooks in Google Colab in the order 1 to 6, 8, 9; notebook 7 needs the completed rating sheets. Set
+   `FOLDER_ID` in the setup cell to the Drive folder that holds `data_split/` and the prediction files. Results are saved
+   in its subfolder `results`. Notebook 1 also needs `results/test_regions.csv`, with the region of each test row.
+
+The notebooks that train models (4, 6, 8, 9) and notebook 5 were run on an NVIDIA T4 GPU. The rating scale is described
+in Section IV-C of the paper.
+
+## Software
+
+`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3 were run with Transformers
+5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs.
+
+## Citation
+
+```bibtex
+@inproceedings{anushka2027bangla,
+  title     = {Bangla Regional Dialect Normalization: Comparing Direct Translation and Perplexity-Based Selection},
+  author    = {Anushka, Fateha Hossain and Sharif, Sabbir and Rahman, S M Mahbub and Sheikh, Md. Sayed and Ahamed, Md Sazzadur},
+  booktitle = {7th International Conference on Electrical Engineering and Information \& Communication Technology (ICEEICT)},
+  year      = {2027}
+}
+```

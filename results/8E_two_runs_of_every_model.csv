@@ -1,0 +1,5 @@
+Model,Runs,"BLEU, run 1","BLEU, run 2","EM, run 1","EM, run 2","BLEU, mean"
+BiLSTM,2,18.1979,17.0049,6.6360,5.7366,17.6014
+mBART-50 (learning rate 1e-5),2,52.0790,52.4198,28.2031,28.8427,52.2494
+mT5 (learning rate 5e-4),2,58.2904,58.2105,34.0796,34.4193,58.2505
+BanglaT5 (learning rate 5e-4),2,60.7483,61.1123,37.3576,37.3376,60.9303

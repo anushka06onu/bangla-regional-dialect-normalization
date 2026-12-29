@@ -1,0 +1,13 @@
+Model,Learning rate,Epoch,"Validation BLEU (1,000 rows)"
+banglat5,1e-04,1,53.3311
+banglat5,1e-04,2,56.7486
+banglat5,1e-04,3,57.6579
+banglat5,5e-04,1,57.8093
+banglat5,5e-04,2,61.0564
+banglat5,5e-04,3,61.8037
+mt5,1e-04,1,46.8036
+mt5,1e-04,2,51.2035
+mt5,1e-04,3,52.3439
+mt5,5e-04,1,51.6686
+mt5,5e-04,2,56.6693
+mt5,5e-04,3,58.3765

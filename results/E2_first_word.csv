@@ -1,0 +1,7 @@
+System,Starts with আমি/আমার (%),"EM, NFC",EM ignoring first word
+Reference,14.9310,,
+Dictionary,13.0921,19.2684,23.5858
+BiLSTM,15.4108,6.6360,10.9534
+mT5,11.0334,6.7559,12.0128
+BanglaT5,96.3022,2.8983,9.2145
+mBART-50,14.4913,28.2031,33.8797

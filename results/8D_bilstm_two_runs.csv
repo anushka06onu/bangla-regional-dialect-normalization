@@ -1,0 +1,5 @@
+Model,Run,BLEU,chrF,WER,CER,EM,"BLEU, unseen rows",Starts with আমি/আমার (%)
+"BiLSTM, text as saved",1 (no seed set),15.4759,34.0821,0.6701,0.5328,4.6372,12.4589,15.4108
+"BiLSTM, text as saved",2 (seed 1234),14.2503,32.1494,0.6938,0.5519,3.8377,11.0805,15.3108
+"BiLSTM, NFC",1 (no seed set),18.1979,35.6694,0.6550,0.5260,6.6360,13.5381,15.4108
+"BiLSTM, NFC",2 (seed 1234),17.0049,33.7375,0.6792,0.5451,5.7366,12.1183,15.3108

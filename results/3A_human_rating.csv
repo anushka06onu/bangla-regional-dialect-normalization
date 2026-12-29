@@ -1,0 +1,5 @@
+System,Sentences,Mean score,"Meaning kept (mean score 4 or more, %)"
+Dictionary,100,4.15,72.0
+mBART-50,100,4.31,76.0
+"Rule+mBART, selection on text as saved",100,4.385,79.0
+"Rule+mBART, selection on NFC text",100,4.395,79.0

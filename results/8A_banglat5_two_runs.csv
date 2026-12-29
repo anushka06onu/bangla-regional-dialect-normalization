@@ -1,0 +1,3 @@
+Model,Run,BLEU,chrF,WER,CER,EM,"BLEU, unseen rows",Starts with আমি/আমার (%)
+BanglaT5,1 (seed 42),60.7483,80.5999,0.2429,0.1240,37.3576,59.8522,14.6512
+BanglaT5,2 (seed 1234),61.1123,80.5707,0.2409,0.1243,37.3376,60.1132,14.5912

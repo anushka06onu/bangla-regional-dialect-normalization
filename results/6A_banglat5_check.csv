@@ -1,0 +1,4 @@
+Output,Starts with আমি/আমার (%),BLEU,EM
+Reference,14.6,,
+Greedy decoding,95.6,31.6240,2.8
+"Beam search, 5 beams",88.0,34.9051,3.6
