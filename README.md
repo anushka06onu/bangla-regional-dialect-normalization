@@ -71,8 +71,8 @@ results/     score tables reported in the paper
 | `8_second_runs` | Second runs of BanglaT5, mT5, and the BiLSTM | `8A` to `8E` |
 | `9_mbart50_learning_rates` | Learning rates for mBART-50, its second run, selection with both models tuned | `9A` to `9G` |
 
-Saved outputs are shown in every notebook except 6, whose scores are given in `results/`. Outputs that would
-display corpus sentences, together with download progress bars and file listings, are omitted.
+The notebooks contain their saved outputs. Outputs that would display corpus sentences, together with download progress
+bars, storage messages, and file listings, are omitted.
 
 ### Scripts
 
