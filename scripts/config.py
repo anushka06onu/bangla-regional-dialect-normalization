@@ -27,7 +27,7 @@ MODEL_IDS = {
 }
 BANGLA_GPT2_ID = "flax-community/gpt2-bengali"
 
-# Pretrained models, initial setting (effective batch size 4 x 4 = 16)
+# Pretrained models, base setting (effective batch size 4 x 4 = 16)
 MAX_SOURCE_LEN = 64
 MAX_TARGET_LEN = 64
 TRAIN_BATCH_SIZE = 4

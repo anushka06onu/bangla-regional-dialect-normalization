@@ -1,6 +1,6 @@
 """
 Step 5: two-sided Wilcoxon signed-rank test on sentence BLEU, Rule+mBART (S8) against mBART-50 (S5),
-initial setting, text as saved. Prints W, Z, p, the number of nonzero differences and the rank-biserial correlation.
+base setting, text as saved. Prints W, Z, p, the number of nonzero differences and the rank-biserial correlation.
 """
 
 import os

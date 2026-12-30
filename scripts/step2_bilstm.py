@@ -1,5 +1,5 @@
 """
-Step 2 - Tier 2: BiLSTM + Attention sequence-to-sequence baseline (pre-transformer NMT paradigm).
+Step 2: BiLSTM sequence-to-sequence model with attention (S2).
 Trains from scratch on the train split, evaluates on test, logs metrics.
 
 Requires: torch (install in Colab: !pip install torch)

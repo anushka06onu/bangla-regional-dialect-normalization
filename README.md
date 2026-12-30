@@ -149,8 +149,8 @@ does not occur in the training split. BLEU, chrF, and EM are on a scale of 0 to 
 
 ## Data
 
-The Upobhasha corpus is documented at https://doi.org/10.5281/zenodo.22997452. Its files are currently restricted, with
-public access planned after publication of the associated studies. This repository therefore contains no corpus
+The Upobhasha corpus is documented at https://doi.org/10.5281/zenodo.22997452. Its files are under restricted
+access. This repository therefore contains no corpus
 sentences, model outputs, dictionary entries, prompt examples, rating sheets, or region labels of individual rows, and
 the experiments can be repeated only with access to the corpus.
 
@@ -180,7 +180,8 @@ in Section IV-D of the paper.
 ## Software
 
 `requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3, 7, 11, and 12 were run with
-Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs.
+Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs. BanglaT5 text was normalized
+with `csebuetnlp/normalizer` (base setting: commit `d405944`; tuned setting: version 0.0.1).
 
 ## Citation
 
