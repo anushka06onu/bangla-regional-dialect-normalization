@@ -1,0 +1,11 @@
+System,Exact match,Omission,Addition,Pronoun,Order,Lexical,Multiple,Equal to the saved counts
+Dictionary,864,152,769,190,2,2175,851,True
+BiLSTM,232,103,1738,184,2,1664,1080,True
+mT5,321,158,1546,471,0,1535,972,True
+BanglaT5,145,297,1151,679,0,1000,1731,True
+mBART-50,1316,137,606,139,1,2065,739,True
+BanglaT5+mBART,726,233,845,445,3,1384,1367,True
+Rule+BanglaT5,450,217,1089,524,0,1259,1464,True
+Rule+mBART,1338,128,580,152,1,2083,721,True
+Qwen zero-shot,2,33,4302,159,0,100,407,True
+Qwen three-shot,56,96,2505,343,0,944,1059,True

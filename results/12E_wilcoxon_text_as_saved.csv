@@ -1,0 +1,6 @@
+Contrast,W,Z,p,n0,r_rb,Equal to the saved values
+Dictionary vs. BiLSTM,992935.5,-44.3348,<1e-300,4276,-0.7828,True
+BiLSTM vs. mBART-50,524958.0,-49.9175,<1e-300,4252,0.8839,True
+mBART-50 vs. BanglaT5,991945.0,-46.5733,<1e-300,4486,-0.8029,True
+mBART-50 vs. Rule+mBART,173428.5,-5.2515,1.51e-07,930,0.1988,True
+Rule+mBART vs. BanglaT5+mBART,586867.0,-34.0085,1.67e-253,2926,-0.7259,True

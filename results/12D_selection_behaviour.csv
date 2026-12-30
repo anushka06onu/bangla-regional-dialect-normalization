@@ -1,0 +1,13 @@
+Setting,Pair,Rows that differ,First candidate chosen,"Exact, selector","Exact, first","Exact, second",Most possible,Gained,Lost
+"Base, run 1, text as saved",BanglaT5+mBART,4825,2896,562,33,1214,1247,18,670
+"Base, run 1, text as saved",Rule+BanglaT5,4917,1305,397,811,82,893,67,481
+"Base, run 1, text as saved",Rule+mBART,3977,1142,733,259,711,970,155,133
+"Base, run 1",BanglaT5+mBART,4825,2896,617,36,1302,1338,21,706
+"Base, run 1",Rule+BanglaT5,4911,1436,447,903,84,987,67,523
+"Base, run 1",Rule+mBART,3890,1279,764,294,741,1035,179,156
+"Tuned, run 1",BanglaT5+mBART,2696,1581,493,452,357,809,204,163
+"Tuned, run 1",Rule+BanglaT5,3865,710,1035,209,1114,1323,96,175
+"Tuned, run 1",Rule+mBART,3802,858,948,217,1027,1244,108,187
+"Tuned, run 2",BanglaT5+mBART,2723,1647,501,450,373,823,198,147
+"Tuned, run 2",Rule+BanglaT5,3881,745,1040,213,1117,1330,98,175
+"Tuned, run 2",Rule+mBART,3812,882,955,212,1039,1251,112,196

@@ -81,6 +81,7 @@ results/     score tables reported in the paper
 | `9_mbart50_learning_rates` | Learning rates for mBART-50, its second run, selection with both models tuned | `9A` to `9G` |
 | `10_tuned_models_unseen_and_regions` | Tuned models and selections on unseen rows and in each region | `10B` to `10D` |
 | `11_unchanged_input_and_dictionary_scores` | All five measures for the unchanged input and the dictionary, unchanged pairs in each split | `11A`, `11B` |
+| `12_error_types_and_selection_behaviour` | Rule-based error types, choices of the selectors, Wilcoxon signed-rank tests | `12A` to `12F` |
 
 The notebooks contain their saved outputs. Outputs that would display corpus sentences, together with download progress
 bars, storage messages, and file listings, are omitted.
@@ -108,6 +109,9 @@ bars, storage messages, and file listings, are omitted.
 | Direct systems, tuned setting | Notebooks 6 and 9 | `6C`, `9B` |
 | Second training runs (seed 1234) | Notebooks 4, 8, 9 | `4A`, `8A`, `8C`, `8D`, `8E`, `9E` |
 | Perplexity selection with 95% bootstrap intervals and random controls | `step4`, notebooks 2, 6, 8, 9 | `2A` to `2C`, `6D`, `8B`, `9D`, `9F` |
+| Error types | Notebook 12, sections 3, 4, and 6 | `12A` (text as saved), `12C` (NFC) |
+| Selection behaviour | Notebook 12, section 7 | `12D` |
+| Wilcoxon signed-rank tests | `step5`, notebook 12, section 8 | `12E`, `step5_wilcoxon` (text as saved), `12F` (NFC) |
 | Unseen rows | Notebooks 1 and 10 | `C`, `10B`, `10C` |
 | Ten regions, tuned setting, with all 20 intervals of the BanglaT5+mBART gain | Notebook 10, section 9 | `10D` |
 | Ten regions, base setting, text as saved | Notebook 1 | `F` |
@@ -116,7 +120,14 @@ bars, storage messages, and file listings, are omitted.
 | Cross-attention | Notebook 4 | `4B` |
 
 **Confidence intervals.** All intervals are paired percentile bootstrap intervals of corpus BLEU with 1,000 replicates and
-seed 42 (function `bootstrap` in the setup cell of notebooks 1 to 11). For a region, only the rows of that region are drawn.
+seed 42 (function `bootstrap` in the setup cell of notebooks 1 to 12). For a region, only the rows of that region are drawn.
+
+**Error types.** Each output receives one label from fixed rules that compare its words with the reference, in this order:
+exact match, omission, addition, pronoun, order, lexical, and multiple. The labels are assigned automatically.
+
+**Wilcoxon tests.** The tests are two-sided and paired by test sentence, on sentence BLEU; pairs with equal scores are left
+out. A positive rank-biserial correlation favors the second system. Table `12F` holds 70 contrasts, with a Bonferroni limit
+of 0.05/70 = 0.000714.
 
 **Source-conditioned score.** The candidates are the dictionary output and the output of the second base run of mBART-50
 (seed 1234), both in NFC. Each candidate receives (1 - w) times its mean token log-probability under Bengali GPT-2 plus w
@@ -132,7 +143,7 @@ are not included.
 
 ### Result tables
 
-Unless a table says otherwise, scores were computed after NFC conversion. Tables `A` to `C` and `F`, `step5_wilcoxon`,
+Unless a table says otherwise, scores were computed after NFC conversion. Tables `A` to `C`, `F`, `12A`, and `12E`, `step5_wilcoxon`,
 and the rows marked "text as saved" were computed without it. "Unseen rows" are the 4,635 test rows whose dialect input
 does not occur in the training split. BLEU, chrF, and EM are on a scale of 0 to 100; WER and CER are ratios.
 
@@ -158,16 +169,17 @@ the experiments can be repeated only with access to the corpus.
    python step5_wilcoxon.py
    ```
 
-4. Run the notebooks in Google Colab in the order 1 to 6, 8 to 11; notebook 7 needs the completed rating sheets. Set
+4. Run the notebooks in Google Colab in the order 1 to 6, 8 to 12; notebook 7 needs the completed rating sheets. Set
    `FOLDER_ID` in the setup cell to the Drive folder that holds `data_split/` and the prediction files. Results are saved
-   in its subfolder `results`. Notebooks 1 and 10 also need `results/test_regions.csv`, with the region of each test row.
+   in its subfolder `results`. Notebooks 1 and 10 also need `results/test_regions.csv`, with the region of each test row, and notebook 12 needs the saved
+   error counts, `Error_Type_Summary.csv`, in the main folder.
 
 The notebooks that train models (4, 6, 8, 9) and notebook 5 were run on an NVIDIA T4 GPU. The rating scale is described
 in Section IV-C of the paper.
 
 ## Software
 
-`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3, 7, and 11 were run with
+`requirements.txt` lists the versions used for training and evaluation. Notebooks 1 to 3, 7, 11, and 12 were run with
 Transformers 5.24.1, Tokenizers 0.23.3, and SentencePiece 0.2.3, as shown in their outputs.
 
 ## Citation
