@@ -113,7 +113,7 @@ bars, storage messages, and file listings, are omitted.
 | Selection behaviour | Notebook 12, section 7 | `12D` |
 | Wilcoxon signed-rank tests | `step5`, notebook 12, section 8 | `12E`, `step5_wilcoxon` (text as saved), `12F` (NFC) |
 | Unseen rows | Notebooks 1 and 10 | `C`, `10B`, `10C` |
-| Ten regions, tuned setting, with all 20 intervals of the BanglaT5+mBART gain | Notebook 10, section 9 | `10D` |
+| Ten regions, tuned setting: BLEU of all systems in both runs, with all 20 intervals of the BanglaT5+mBART gain | Notebook 10, section 9 | [`10D`](results/10D_tuned_scores_per_region.csv) |
 | Ten regions, base setting, text as saved | Notebook 1 | `F` |
 | Source-conditioned score | Notebook 5 | `5A` to `5C` |
 | Human rating | Notebooks 3 and 7 | `3A`, `3B` |
@@ -175,7 +175,7 @@ the experiments can be repeated only with access to the corpus.
    error counts, `Error_Type_Summary.csv`, in the main folder.
 
 The notebooks that train models (4, 6, 8, 9) and notebook 5 were run on an NVIDIA T4 GPU. The rating scale is described
-in Section IV-C of the paper.
+in Section IV-D of the paper.
 
 ## Software
 
