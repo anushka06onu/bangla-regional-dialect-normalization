@@ -43,6 +43,13 @@ A dash marks a combination that does not apply or was not run. The unchanged inp
 training, so they have a single score. The BiLSTM was trained with one learning rate only. For mT5 and BanglaT5, the
 second run was carried out with the tuned learning rate.
 
+| Selection with base models | Run | BLEU | Difference, all rows (95% interval) | Difference, unseen rows (95% interval) |
+|---|---:|---:|---:|---:|
+| BanglaT5+mBART | 1 | 42.34 | -9.74 | – |
+| Rule+BanglaT5 | 1 | 37.88 | -7.23 | – |
+| Rule+mBART | 1 | **53.37** | +1.29 (0.85 to 1.72) | +1.22 (0.78 to 1.66) |
+| Rule+mBART | 2 | **53.71** | +1.29 (0.89 to 1.69) | +1.19 (0.76 to 1.65) |
+
 | Selection with tuned models | Run | BLEU | Difference, all rows (95% interval) | Difference, unseen rows (95% interval) |
 |---|---:|---:|---:|---:|
 | BanglaT5+mBART | 1 | **61.33** | +0.58 (0.10 to 1.08) | +0.69 (0.20 to 1.19) |
@@ -53,7 +60,12 @@ second run was carried out with the tuned learning rate.
 | Rule+mBART | 2 | 58.43 | -0.70 (-1.07 to -0.35) | -0.80 (-1.19 to -0.43) |
 
 Each difference is taken from the stronger system of the pair. Unseen rows are the 4,635 test rows whose dialect input
-does not occur in the training split. Within single regions the gain of BanglaT5+mBART is uncertain: across the ten
+does not occur in the training split. A dash marks a difference that was not
+computed on NFC text.
+
+The gain of the tuned BanglaT5+mBART pair is supported by the bootstrap intervals, but not by the signed-rank test on
+sentence BLEU after Bonferroni correction (p = 0.0305 and 0.0035, limit 0.00071). The gain of the base Rule+mBART pair is
+confirmed by that test, but not by the human rating of 100 inputs (p = 0.192). Within single regions the gain of the tuned BanglaT5+mBART pair is uncertain: across the ten
 regions and two runs, the 95% interval excludes zero only for Chittagong (+1.86) and Sylhet (-2.05), both in run 2
 (`10D_tuned_scores_per_region.csv`).
 
@@ -113,7 +125,7 @@ bars, storage messages, and file listings, are omitted.
 | Selection behaviour | Notebook 12, section 7 | `12D` |
 | Wilcoxon signed-rank tests | `step5`, notebook 12, section 8 | `12E`, `step5_wilcoxon` (text as saved), `12F` (NFC) |
 | Unseen rows | Notebooks 1 and 10 | `C`, `10B`, `10C` |
-| Ten regions, tuned setting: BLEU of all systems in both runs, with all 20 intervals of the BanglaT5+mBART gain | Notebook 10, section 9 | [`10D`](results/10D_tuned_scores_per_region.csv) |
+| Ten regions, tuned setting: BLEU of all tuned systems, the dictionary, and the unchanged input in both runs, with all 20 intervals of the BanglaT5+mBART gain | Notebook 10, section 9 | [`10D`](results/10D_tuned_scores_per_region.csv) |
 | Ten regions, base setting, text as saved | Notebook 1 | `F` |
 | Source-conditioned score | Notebook 5 | `5A` to `5C` |
 | Human rating | Notebooks 3 and 7 | `3A`, `3B` |
@@ -126,8 +138,9 @@ seed 42 (function `bootstrap` in the setup cell of notebooks 1 to 12). For a reg
 exact match, omission, addition, pronoun, order, lexical, and multiple. The labels are assigned automatically.
 
 **Wilcoxon tests.** The tests are two-sided and paired by test sentence, on sentence BLEU; pairs with equal scores are left
-out. A positive rank-biserial correlation favors the second system. Table `12F` holds 70 contrasts, with a Bonferroni limit
-of 0.05/70 = 0.000714.
+out. In the tables, a positive rank-biserial correlation favors the second system of a pair. In the paper, it favors
+the system that is named first, so the sign is reversed where the two orders differ. Table `12F` holds 70 contrasts, with a
+Bonferroni limit of 0.05/70 = 0.000714.
 
 **Source-conditioned score.** The candidates are the dictionary output and the output of the second base run of mBART-50
 (seed 1234), both in NFC. Each candidate receives (1 - w) times its mean token log-probability under Bengali GPT-2 plus w
@@ -150,8 +163,7 @@ does not occur in the training split. BLEU, chrF, and EM are on a scale of 0 to 
 ## Data
 
 The Upobhasha corpus is documented at https://doi.org/10.5281/zenodo.22997452. Its files are under restricted
-access. This repository therefore contains no corpus
-sentences, model outputs, dictionary entries, prompt examples, rating sheets, or region labels of individual rows, and
+access. This repository therefore contains no corpus sentences, model outputs, dictionary entries, prompt examples, rating sheets, or region labels of individual rows, and
 the experiments can be repeated only with access to the corpus.
 
 ## Usage
